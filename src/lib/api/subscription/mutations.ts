@@ -13,12 +13,17 @@ export function usePurchasePlan() {
         method: "POST",
         body: JSON.stringify(payload),
       });
-      if (!res.success || !res.data?.redirectUrl) {
+      if (!res.success || (!res.data?.isFree && !res.data?.redirectUrl)) {
         throw new Error("لینک پرداخت دریافت نشد، لطفاً دوباره تلاش کنید.");
       }
       return res;
     },
     onSuccess: (res) => {
+      if (res.data.isFree || !res.data.redirectUrl) {
+        const app = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001";
+        window.location.href = `${app}/customer/subscription?result=success`;
+        return;
+      }
       window.location.href = res.data.redirectUrl;
     },
     onError: (err) => {

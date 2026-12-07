@@ -17,7 +17,7 @@ function ShiftCard() {
         <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15">
           <CalendarClock className="h-6 w-6" />
         </span>
-        <h3 className="mt-4 text-xl font-bold">تعریف نامحدود شیفت</h3>
+        <h3 className="mt-4 text-xl font-bold">الگوهای شیفت</h3>
         <p className="mt-1 text-sm leading-7 text-white/75">
           شیفت ثابت، چرخشی، شناور و هر گروه‌بندی کاری متناسب با پیچیدگی کسب‌وکار تو.
         </p>

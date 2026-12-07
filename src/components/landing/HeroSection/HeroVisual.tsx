@@ -24,8 +24,9 @@ export function HeroVisual() {
       >
         <Image
           src="/images/charactor/Cute Robot Mascot with Sparkles.png"
-          alt="سامانه حضور و غیاب هوشمند"
+          alt="نماد پیچیدی، نرم‌افزار حضور و غیاب آنلاین"
           fill
+          sizes="(max-width: 768px) 80vw, 522px"
           className="object-contain p-2"
           priority
         />

@@ -2,22 +2,22 @@ import { FooterColumn, SocialLink } from "@/components/types/footer";
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    title: "نرم افزار و اپلیکیشن",
+    title: "نرم‌افزار",
     links: [
-      { text: "اپلیکیشن حضور و غیاب", href: "#" },
-      { text: "نرم افزار حضور غیاب تحت وب", href: "#" },
-      { text: "نرم افزار حضور غیاب اندروید", href: "#" },
-      { text: "نرم افزار حضور غیاب ایفون", href: "#" },
+      { text: "امکانات حضور و غیاب", href: "/#features" },
+      { text: "ثبت با موقعیت مکانی", href: "/#location" },
+      { text: "دستیار هوش مصنوعی", href: "/#ai" },
+      { text: "راه‌اندازی", href: "/#how" },
     ],
   },
   {
     title: "دسترسی سریع",
     links: [
-      { text: "درخواست دمو رایگان", href: "#" },
-      { text: "درخواست پشتیبانی", href: "#" },
-      { text: "دریافت بروز رسانی", href: "#" },
-      { text: "دریافت مشاوره", href: "#" },
-      { text: "تماس با ما", href: "#" },
+      { text: "تعرفه‌های ماهانه", href: "/#pricing" },
+      { text: "پرسش‌های متداول", href: "/#faq" },
+      { text: "دمو", href: "/#demo" },
+      { text: "مقایسه با دستگاه", href: "/#compare" },
+      { text: "تماس با ما", href: "tel:09136900677" },
     ],
   },
 ];
@@ -25,18 +25,18 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
 export const SOCIAL_LINKS: SocialLink[] = [
   {
     icon: "/icons/social/FaceBook.svg",
-    href: "#",
+    href: "",
     label: "فیسبوک",
   },
   {
     icon: "/icons/social/Telegram.svg",
-    href: "#",
+    href: "",
     label: "تلگرام",
   },
 
   {
     icon: "/icons/social/Instagram.svg",
-    href: "#",
+    href: "",
     label: "اینستاگرام",
   },
 ];
@@ -45,5 +45,5 @@ export const FOOTER_TEXT = {
   brand: "پیچیدی",
   phone: "09136900677",
   copyright:
-    "تمامی کالاها و خدمات این فروشگاه، حسب مورد دارای مجوزهای لازم از مراجع مربوطه می‌باشند و فعالیت‌های این سایت تابع قوانین و مقررات جمهوری اسلامی ایران است کلیه حقوق مادی و معنوی این وبسایت و مطالب آن برای پیچیدی محفوظ است.",
+    "کلیه حقوق مادی و معنوی وب‌سایت و نرم‌افزار پیچیدی محفوظ است.",
 };

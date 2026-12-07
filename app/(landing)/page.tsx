@@ -12,10 +12,36 @@ import { QrDemoSection } from "@/components/landing/QrDemo";
 import { PricingSection } from "@/components/landing/pricing";
 import { FaqSection } from "@/components/landing/FAQ";
 import { FinalCtaSection } from "@/components/landing/FinalCta";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { fetchPublicPlans } from "@/lib/api/subscription/publicPlans";
+import { homeStructuredData } from "@/lib/seo/jsonld";
+import { ogImage, site } from "@/lib/seo/site";
+import type { Metadata } from "next";
 
-const LandingPage = () => {
+export const metadata: Metadata = {
+  openGraph: {
+    type: "website",
+    locale: site.locale,
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    url: site.url,
+    images: [ogImage.landing],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: site.title,
+    description: site.description,
+    images: [{ url: ogImage.landing.url, alt: ogImage.landing.alt }],
+  },
+};
+
+const LandingPage = async () => {
+  const plans = await fetchPublicPlans();
+
   return (
-    <>
+    <main>
+      <JsonLd data={homeStructuredData(plans)} />
       <HeroSection />
       <StatsStrip />
       <FeaturesSection />
@@ -26,10 +52,10 @@ const LandingPage = () => {
       <CapabilitiesSection />
       <ComparisonSection />
       <QrDemoSection />
-      <PricingSection />
+      <PricingSection initialPlans={plans} />
       <FaqSection />
       <FinalCtaSection />
-    </>
+    </main>
   );
 };
 

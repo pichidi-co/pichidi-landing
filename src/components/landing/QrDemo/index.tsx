@@ -33,7 +33,7 @@ export function QrDemoSection() {
   )}`;
 
   return (
-    <section className="w-full py-12 sm:py-16 md:py-20 overflow-hidden">
+    <section id="demo" className="w-full scroll-mt-28 py-12 sm:py-16 md:py-20 overflow-hidden">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 40 }}

@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const STEPS = [
   { icon: MapPin, title: "لوکیشن رو تعریف کن", text: "محل کار و محدوده مجاز ثبت حضور رو روی نقشه مشخص کن." },
-  { icon: CalendarClock, title: "شیفت‌ها رو بساز", text: "شیفت ثابت، چرخشی یا شناور؛ هر چقدر که لازم داری." },
+  { icon: CalendarClock, title: "شیفت‌ها رو بساز", text: "شیفت ثابت، چرخشی یا شناور. سقف تعداد را پلن اشتراک مشخص می‌کند." },
   { icon: Users, title: "نیروها رو اضافه کن", text: "پرسنل رو به شیفت و لوکیشن اختصاص بده." },
   { icon: Smartphone, title: "نیروها ثبت می‌کنن", text: "ورود و خروج با اپلیکیشن موبایل، فقط داخل محدوده." },
   { icon: TrendingUp, title: "گزارش و تحلیل بگیر", text: "گزارش لحظه‌ای و تحلیل هوشمند، همون موقع." },

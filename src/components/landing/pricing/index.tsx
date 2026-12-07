@@ -2,6 +2,7 @@
 "use client";
 
 import { usePricingPlans } from "@/components/hooks/usePricingPlans";
+import type { PricingPlan } from "@/lib/api/subscription/types";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { PricingCard } from "./PricingCard";
 import { PricingCompare } from "./PricingCompare";
@@ -10,8 +11,8 @@ function CardSkeleton() {
   return <div className="h-[540px] w-full max-w-[330px] animate-pulse rounded-[28px] bg-white shadow-md" />;
 }
 
-export function PricingSection() {
-  const { plans, compareMatrix, isLoading, isError, refetch } = usePricingPlans();
+export function PricingSection({ initialPlans = null }: { initialPlans?: PricingPlan[] | null }) {
+  const { plans, compareMatrix, isLoading, isError, refetch } = usePricingPlans(initialPlans);
 
   return (
     <section
@@ -23,8 +24,8 @@ export function PricingSection() {
 
       <div className="container relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          title="تعرفه‌ها؛ هر چقدر که لازم داری"
-          description="پلن مناسب تیمت رو انتخاب کن و هر زمان خواستی تغییرش بده."
+          title="تعرفه‌های ماهانه"
+          description="هر پلن یک ماه اعتبار دارد. سقف نیرو، شیفت و لوکیشن روی خود پلن نوشته شده و هر زمان می‌توانی پلن را عوض کنی."
         />
 
         {isError ? (

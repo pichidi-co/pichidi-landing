@@ -34,7 +34,9 @@ async function request<T>(
     let message = res.statusText;
     try {
       const err = await res.json();
-      message = err?.message ?? err?.error ?? message;
+      const nested =
+        err?.error && typeof err.error === "object" ? err.error.message : err?.error;
+      message = err?.message ?? nested ?? message;
     } catch {
       /* ignore */
     }
@@ -49,3 +51,9 @@ export const apiFetch = <T>(path: string, options?: RequestInit) =>
 
 export const authFetch = <T>(path: string, options?: RequestInit) =>
   request<T>(AUTH_URL, path, options);
+
+/** پرداخت زیر /api/v1/payment است، نه /customer. */
+const API_ROOT = CUSTOMER_URL.replace(/\/customer\/?$/, "");
+
+export const paymentFetch = <T>(path: string, options?: RequestInit) =>
+  request<T>(API_ROOT, path, options);

@@ -38,7 +38,9 @@ export function PayBox({ plan, session }: { plan: UiPlan; session: AuthSession }
             className="mt-5 h-12 w-full rounded-full bg-secondary text-base font-bold text-primary hover:bg-secondary/90"
           >
             {busy ? (
-              <><Loader2 className="h-5 w-5 animate-spin" /> در حال انتقال به درگاه…</>
+              <><Loader2 className="h-5 w-5 animate-spin" /> {plan.isFree ? "در حال فعال‌سازی…" : "در حال انتقال به درگاه…"}</>
+            ) : plan.isFree ? (
+              <>فعال‌سازی اشتراک یک‌ماهه</>
             ) : (
               <>پرداخت {formatToman(plan.rawPrice)} تومان</>
             )}

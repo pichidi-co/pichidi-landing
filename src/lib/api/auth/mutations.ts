@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authFetch } from "../../client";
 import { sessionOptions } from "./queries";
-import type { AuthResponse, SendOtpResponse } from "./types";
+import type { AuthResponse, AuthSession, SendOtpResponse } from "./types";
 
 const post = <T>(path: string, body?: unknown) =>
   authFetch<T>(path, { method: "POST", body: body ? JSON.stringify(body) : undefined });
@@ -9,8 +9,10 @@ const post = <T>(path: string, body?: unknown) =>
 /** puts the logged-in account straight into the session cache (cookies were set by the API) */
 function useSaveSession() {
   const qc = useQueryClient();
-  return (res: AuthResponse) =>
-    qc.setQueryData(sessionOptions.queryKey, { role: res.role, user: res.user });
+  return (res: AuthResponse) => {
+    const session: AuthSession = { role: res.role, user: res.user };
+    qc.setQueryData<AuthSession | null>(sessionOptions.queryKey, session);
+  };
 }
 
 export function useSendOtp() {

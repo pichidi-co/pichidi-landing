@@ -42,9 +42,34 @@ export interface PurchasePayload {
 export interface PurchaseResponse {
   success: boolean;
   data: {
-    paymentId: string;
+    paymentId: string | null;
+    publicId: string | null;
     redirectUrl: string;
     amount: number;
     isFree: boolean;
+    requiresPayment?: boolean;
   };
+}
+
+export interface PaymentReceipt {
+  publicId: string;
+  status: "pending" | "success" | "failed" | "refunded";
+  amount: number;
+  currency: string;
+  purpose: string;
+  paidAt: string | null;
+  failedAt: string | null;
+  failureReason: string | null;
+  refId: string | null;
+  plan: {
+    id: string;
+    name: string | null;
+    slug: string | null;
+    price: number | null;
+  } | null;
+}
+
+export interface PaymentReceiptResponse {
+  success: boolean;
+  data: PaymentReceipt;
 }

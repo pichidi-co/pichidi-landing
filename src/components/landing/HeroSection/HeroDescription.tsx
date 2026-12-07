@@ -17,6 +17,9 @@ const HeroDescription: React.FC = () => {
         <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto md:mx-0 leading-relaxed">
           سریع، دقیق، قابل اعتماد؛ با طراحی کاربرپسند و مجهز به هوش مصنوعی
         </p>
+        <p className="text-sm sm:text-base md:text-lg max-w-2xl mx-auto md:mx-0 leading-relaxed">
+          پیچیدی نرم‌افزار حضور و غیاب آنلاین برای کارفرماست. نیرو ورود و خروج را با اپلیکیشن موبایل، موقعیت مکانی یا تشخیص چهره ثبت می‌کند و کارفرما لوکیشن، شیفت و گزارش را در پنل وب می‌بیند. اشتراک‌ها یک‌ماهه هستند و سقف هر پلن روی همان پلن نوشته شده است.
+        </p>
       </div>
     </div>
   );

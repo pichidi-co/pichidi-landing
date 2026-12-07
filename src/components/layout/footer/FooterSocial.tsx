@@ -17,7 +17,7 @@ export function FooterSocial() {
       </div>
       {/* آیکون‌های شبکه‌های اجتماعی */}
       <div className="mt-0 flex gap-6">
-        {SOCIAL_LINKS.map((social, index) => (
+        {SOCIAL_LINKS.filter((social) => social.href && social.href !== "#").map((social, index) => (
           <Link
             key={index}
             href={social.href}

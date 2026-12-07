@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { FaqItem as FaqItemType } from "@/components/types/faq";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
@@ -21,7 +20,9 @@ export function FaqItem({ item, isOpen, onToggle }: FaqItemProps) {
       }}
     >
       <button
+        type="button"
         onClick={onToggle}
+        aria-expanded={isOpen}
         className="flex w-full items-center justify-between px-4 sm:px-5 md:px-6 py-4 sm:py-5 md:py-6 text-right cursor-pointer gap-3"
       >
         <span className="text-sm sm:text-base md:text-lg font-medium flex-1">

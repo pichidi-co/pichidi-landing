@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import { usePlans } from "@/lib/api/subscription/queries";
+import type { PricingPlan } from "@/lib/api/subscription/types";
 import {
   transformPlansToUi,
   buildCompareMatrix,
@@ -9,8 +10,8 @@ import {
   type CompareRow,
 } from "@/lib/api/subscription/transformer";
 
-export function usePricingPlans() {
-  const { data: rawPlans, isLoading, isError, refetch } = usePlans();
+export function usePricingPlans(initialPlans?: PricingPlan[] | null) {
+  const { data: rawPlans, isLoading, isError, refetch } = usePlans(initialPlans);
 
   const plans: UiPlan[] = useMemo(() => {
     if (!rawPlans) return [];

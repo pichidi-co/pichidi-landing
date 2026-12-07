@@ -118,10 +118,10 @@ function featureToUi(feature: PlanFeature): UiFeature {
 /* ------------------------ Duration label ---------------------------- */
 
 function durationLabel(plan: PricingPlan): string {
-  if (plan.price === 0) return "همیشگی";
-  if (plan.durationDays === 30) return "ماهانه";
-  if (plan.durationDays === 365) return "سالانه";
-  return `${plan.durationDays} روزه`;
+  if (plan.durationMinutes && plan.durationMinutes > 0) {
+    return `${plan.durationMinutes.toLocaleString("fa-IR")} دقیقه`;
+  }
+  return "ماهانه";
 }
 
 /* --------------------------- Plan → UiPlan -------------------------- */

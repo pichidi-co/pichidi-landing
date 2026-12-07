@@ -6,7 +6,6 @@ import { AnimatePresence, animate, motion, useInView, useReducedMotion } from "f
 import { Check, ChevronDown, Crown, Gift, Rocket, TrendingUp, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { UiFeature, UiPlan } from "@/lib/api/subscription/transformer";
-import { useConsult } from "@/components/providers/LandingProviders";
 
 const ICONS: Record<string, LucideIcon> = { free: Gift, basic: Rocket, growth: TrendingUp, pro: Crown };
 const PER: Record<string, string> = { ماهانه: "ماه", سالانه: "سال" };
@@ -66,7 +65,6 @@ function FeatureRow({ f, dark, delay = 0 }: { f: UiFeature; dark: boolean; delay
 export function PricingCard({ plan, index = 0 }: { plan: UiPlan; index?: number }) {
   const { title, description, isFree, isPopular: dark, badge, features, moreFeatures, buttonText, slug, durationLabel, rawPrice } = plan;
   const [showMore, setShowMore] = useState(false);
-  const { openConsult } = useConsult();
   const Icon = ICONS[slug] ?? Rocket;
 
   const ctaClass = cn(
@@ -192,15 +190,9 @@ export function PricingCard({ plan, index = 0 }: { plan: UiPlan; index?: number 
       )}
 
       <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="relative mt-auto pt-6">
-        {isFree ? (
-          <button onClick={() => openConsult("free")} className={ctaClass}>
-            {buttonText}
-          </button>
-        ) : (
-          <Link href={`/checkout?plan=${slug}`} className={ctaClass}>
-            {buttonText}
-          </Link>
-        )}
+        <Link href={`/checkout?plan=${slug}`} className={ctaClass}>
+          {buttonText}
+        </Link>
       </motion.div>
     </motion.article>
   );

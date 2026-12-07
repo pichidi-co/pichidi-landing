@@ -2,25 +2,20 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Instagram, Send, Facebook, Phone, Mail, ArrowUp } from "lucide-react";
+import { Phone, ArrowUp } from "lucide-react";
 
 import { FOOTER_COLUMNS, FOOTER_TEXT } from "@/components/constant/footer";
 import { FooterColumn } from "./FooterColumn";
 
 export default function Footer() {
-  const socialLinks = [
-    { Icon: Instagram, label: "Instagram", href: "#" },
-    { Icon: Send, label: "Telegram", href: "#" },
-    { Icon: Facebook, label: "Facebook", href: "#" },
-  ];
-
   return (
-    <footer className="relative mt-32 overflow-hidden bg-[#062F5F] text-white">
+    <footer id="contact" className="relative mt-32 overflow-hidden bg-[#062F5F] text-white">
       {/* Top decorative wave */}
       <div className="absolute -top-[1px] left-0 w-full overflow-hidden leading-[0]">
         <svg
           viewBox="0 0 1440 180"
           preserveAspectRatio="none"
+          aria-hidden="true"
           className="relative block h-[140px] w-full"
         >
           <path
@@ -63,51 +58,17 @@ export default function Footer() {
 
                 <Image
                   src="/images/charactor/pichidi-avatar-3.png"
-                  alt="لوگو سامانه حضور و غیاب"
+                  alt="نماد پیچیدی"
                   width={300}
                   height={300}
+                  sizes="240px"
                   className="relative h-auto w-[240px] object-contain"
                 />
               </motion.div>
 
               <p className="max-w-sm text-center text-sm leading-7 text-white/65 md:text-right">
-                راهکاری ساده و مطمئن برای مدیریت حضور و غیاب و ارتباط بهتر با
-                مجموعه شما
+                پیچیدی نرم‌افزار حضور و غیاب آنلاین برای کارفرماست. ثبت ورود و خروج با موبایل انجام می‌شود و نیازی به دستگاه حضور و غیاب نیست.
               </p>
-
-              {/* Social */}
-              <div className="mt-6 flex gap-3">
-                {socialLinks.map(({ Icon, href, label }) => (
-                  <motion.a
-                    key={label}
-                    href={href}
-                    aria-label={label}
-                    whileHover={{
-                      y: -4,
-                      scale: 1.05,
-                    }}
-                    whileTap={{ scale: 0.92 }}
-                    className="
-                      flex
-                      h-11
-                      w-11
-                      items-center
-                      justify-center
-                      rounded-xl
-                      border
-                      border-white/10
-                      bg-white/5
-                      text-white/75
-                      transition-all
-                      hover:border-white/20
-                      hover:bg-white
-                      hover:text-[#062F5F]
-                    "
-                  >
-                    <Icon size={19} />
-                  </motion.a>
-                ))}
-              </div>
             </div>
           </motion.div>
 
@@ -140,44 +101,6 @@ export default function Footer() {
             <h3 className="mb-6 text-lg font-bold">ارتباط با ما</h3>
 
             <div className="space-y-4">
-              <a
-                href="mailto:info@example.com"
-                className="
-                  group
-                  flex
-                  items-center
-                  gap-3
-                  rounded-2xl
-                  border
-                  border-white/10
-                  bg-white/5
-                  p-4
-                  transition-all
-                  hover:bg-white/10
-                "
-              >
-                <span
-                  className="
-                    flex
-                    h-10
-                    w-10
-                    shrink-0
-                    items-center
-                    justify-center
-                    rounded-xl
-                    bg-white/10
-                  "
-                >
-                  <Mail size={18} />
-                </span>
-
-                <div className="min-w-0">
-                  <p className="mb-1 text-xs text-white/45">ایمیل</p>
-
-                  <p className="truncate text-sm">info@example.com</p>
-                </div>
-              </a>
-
               <a
                 href={`tel:${FOOTER_TEXT.phone}`}
                 className="
@@ -229,15 +152,8 @@ export default function Footer() {
           <p>© 1405 تمامی حقوق محفوظ است</p>
 
           <div className="flex items-center gap-6">
-            <a href="#" className="transition-colors hover:text-white">
-              قوانین و مقررات
-            </a>
-
-            <a href="#" className="transition-colors hover:text-white">
-              حریم خصوصی
-            </a>
-
             <button
+              type="button"
               onClick={() =>
                 window.scrollTo({
                   top: 0,

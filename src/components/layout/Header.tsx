@@ -66,7 +66,7 @@ export default function Header() {
         >
           <Image
             src={Lego}
-            alt="Logo"
+            alt="لوگوی پیچیدی"
             className="w-full h-full object-contain transform scale-125"
           />
         </Link>
