@@ -22,7 +22,7 @@ const HeroButtons: React.FC = () => {
           boxShadow: "0 4px 6px rgba(0,0,0,0.1)",
         }}
       >
-        <span className="whitespace-nowrap">درخواست دمو رایگان</span>
+        <span className="whitespace-nowrap">نصب اپلیکیشن</span>
         <span className="absolute inset-0 rounded-[30px] bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </button>
 

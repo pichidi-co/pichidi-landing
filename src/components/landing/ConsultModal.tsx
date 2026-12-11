@@ -57,9 +57,9 @@ export function ConsultModal({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent
         dir="rtl"
-        className="w-[calc(100%-1.5rem)] max-w-[460px] gap-0 overflow-hidden rounded-[32px] border-0 bg-[#F7FBFE] p-0 shadow-2xl sm:max-w-[460px] sm:rounded-[32px]"
+        className="w-[calc(100%-1.5rem)] max-w-[460px] gap-0 overflow-hidden rounded-[32px] border-0 bg-[#F7FBFE] p-0 shadow-2xl [scrollbar-width:none] sm:max-w-[460px] sm:rounded-[32px] [&::-webkit-scrollbar]:hidden"
       >
-        <div className="max-h-[92vh] overflow-y-auto">
+        <div className="max-h-[92vh] overflow-y-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="relative overflow-hidden bg-gradient-to-b from-[#E7F3FB] via-[#F7FBFE] to-[#F7FBFE] px-6 pb-2 pt-8 text-center">
             <div
               aria-hidden

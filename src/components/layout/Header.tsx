@@ -9,13 +9,12 @@ import { Menu, Phone, X } from "lucide-react";
 import { useConsult } from "@/components/providers/LandingProviders";
 import { FOOTER_TEXT } from "@/components/constant/footer";
 import { scrollToId } from "@/lib/scroll";
-import Lego from "../../../public/logos/IMG_7066 1.svg";
 
 const NAV = [
   { label: "خانه", id: "home" },
   { label: "امکانات", id: "features" },
   { label: "تعرفه", id: "pricing" },
-  { label: "دمو", id: "demo" },
+  { label: "اپلیکیشن", id: "demo" },
   { label: "پرسش‌ها", id: "faq" },
   { label: "تماس", id: "contact" },
 ];
@@ -55,48 +54,51 @@ export default function Header() {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#063A6B]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 sm:px-6">
+    <header className="fixed inset-x-0 top-0 z-50 bg-[#063A6B]/95 backdrop-blur-md">
+      <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-4 sm:px-6">
         <Link
           href="/"
           onClick={(event) => handleNav(event, "home")}
           aria-label="پیچیدی"
-          className="flex h-11 w-11 shrink-0 items-center justify-center"
+          className="flex shrink-0 items-center gap-2.5"
         >
-          <Image src={Lego} alt="" className="h-full w-full object-contain" priority />
+          <Image src="/icon.png" alt="" width={72} height={72} priority className="h-14 w-14 sm:h-16 sm:w-16" />
+          <span className="font-nozha text-2xl leading-none text-white sm:text-3xl">پیچیدی</span>
         </Link>
 
-        <nav className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex" aria-label="بخش‌های صفحه">
-          {NAV.map((item) => {
-            const current = isHome && active === item.id;
-            return (
-              <Link
-                key={item.id}
-                href={item.id === "home" ? "/" : `/#${item.id}`}
-                onClick={(event) => handleNav(event, item.id)}
-                aria-current={current ? "true" : undefined}
-                className={`rounded-full px-3 py-1.5 text-sm transition-colors ${
-                  current ? "bg-white/15 font-bold text-secondary" : "text-white/80 hover:bg-white/10 hover:text-white"
-                }`}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className="hidden min-w-0 flex-1 justify-center lg:flex" aria-label="بخش‌های صفحه">
+          <div className="flex items-center gap-1 rounded-full bg-white/10 p-1 ring-1 ring-white/15">
+            {NAV.map((item) => {
+              const current = isHome && active === item.id;
+              return (
+                <Link
+                  key={item.id}
+                  href={item.id === "home" ? "/" : `/#${item.id}`}
+                  onClick={(event) => handleNav(event, item.id)}
+                  aria-current={current ? "true" : undefined}
+                  className={`rounded-full px-4 py-2 text-[15px] transition-colors ${
+                    current ? "bg-white font-bold text-[#063A6B]" : "text-white/85 hover:bg-white/10 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
         </nav>
 
-        <div className="mr-auto flex items-center gap-2 lg:mr-0">
+        <div className="mr-auto flex items-center gap-2.5 lg:mr-0">
           <a
             href={`tel:${FOOTER_TEXT.phone}`}
-            className="hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-white/85 hover:bg-white/10 xl:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm text-white ring-1 ring-white/15 hover:bg-white/15 lg:inline-flex"
           >
-            <Phone className="h-4 w-4" />
+            <Phone className="h-4 w-4 text-secondary" />
             <span dir="ltr">{FOOTER_TEXT.phone}</span>
           </a>
           <button
             type="button"
             onClick={() => openConsult("consultation")}
-            className="h-9 cursor-pointer rounded-full bg-secondary px-4 text-sm font-bold text-[#063A6B] transition-colors hover:bg-secondary/90"
+            className="h-11 cursor-pointer rounded-full bg-secondary px-4 text-sm font-bold text-[#063A6B] shadow-md transition-colors hover:bg-secondary/90 sm:px-5"
           >
             درخواست مشاوره
           </button>
@@ -147,6 +149,7 @@ export default function Header() {
           </motion.nav>
         )}
       </AnimatePresence>
+      <div className="h-[3px] bg-gradient-to-l from-transparent via-secondary to-transparent" />
     </header>
   );
 }

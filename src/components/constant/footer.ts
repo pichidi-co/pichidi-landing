@@ -15,7 +15,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { text: "تعرفه‌های ماهانه", href: "/#pricing" },
       { text: "پرسش‌های متداول", href: "/#faq" },
-      { text: "دمو", href: "/#demo" },
+      { text: "اپلیکیشن", href: "/#demo" },
       { text: "مقایسه با دستگاه", href: "/#compare" },
       { text: "تماس با ما", href: "tel:09136900677" },
     ],

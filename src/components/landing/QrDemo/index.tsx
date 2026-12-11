@@ -2,40 +2,20 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { QrCode } from "lucide-react";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Check, Smartphone } from "lucide-react";
 import { SignUpForm } from "@/components/landing/SignUp/SignUpForm";
 import type { ClubSignupResult } from "@/lib/api/club";
 
-type DemoQr = { image: string; url: string };
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001";
+
+const STEPS = [
+  { n: "۱", title: "شماره را ثبت کن", text: "اسم و موبایل در باشگاه مشتریان می‌ماند." },
+  { n: "۲", title: "اپ را باز کن", text: "لینک وب‌اپ را روی همان گوشی باز کن." },
+  { n: "۳", title: "به صفحه اصلی اضافه کن", text: "از منوی مرورگر، افزودن به صفحه اصلی را بزن." },
+];
 
 export function QrDemoSection() {
-  const [open, setOpen] = useState(false);
-  const [step, setStep] = useState<"form" | "qr">("form");
-  const [qr, setQr] = useState<DemoQr | null>(null);
-  const [qrError, setQrError] = useState("");
-
-  const openModal = () => {
-    setStep(qr ? "qr" : "form");
-    setOpen(true);
-  };
-
-  const onSignedUp = async (result: ClubSignupResult) => {
-    if (!result.demoUrl) {
-      setQrError("لینک دمو از سرور برنگشت.");
-      return;
-    }
-    const QRCode = (await import("qrcode")).default;
-    const image = await QRCode.toDataURL(result.demoUrl, {
-      errorCorrectionLevel: "M",
-      margin: 1,
-      width: 480,
-      color: { dark: "#063A6B", light: "#FFFFFF" },
-    });
-    setQr({ image, url: result.demoUrl });
-    setQrError("");
-    setStep("qr");
-  };
+  const [lead, setLead] = useState<ClubSignupResult | null>(null);
 
   return (
     <section id="demo" className="w-full scroll-mt-28 overflow-hidden py-12 sm:py-16 md:py-20">
@@ -50,101 +30,77 @@ export function QrDemoSection() {
           <div className="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-white/5" />
           <div className="absolute -bottom-20 -left-10 h-64 w-64 rounded-full bg-white/5" />
 
-          <div className="relative grid grid-cols-1 items-center gap-8 md:grid-cols-2 md:gap-12">
-            <div className="order-2 text-center md:order-1 md:text-right">
-              <h2 className="text-2xl font-bold text-white sm:text-3xl md:text-4xl">
-                اپلیکیشن پیچیدی رو رایگان امتحان کن
+          <div className="relative grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+            <div className="text-center lg:text-right">
+              <p className="text-sm font-bold text-secondary">وب‌اپ، نصب از خود مرورگر</p>
+              <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+                اپ پیچیدی را روی گوشی‌ات باز کن
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-white/80 sm:mt-4 sm:text-base">
-                شماره‌ات را ثبت کن تا در باشگاه مشتریان ذخیره شود و یک کد QR واقعی و
-                اختصاصی همان لحظه ساخته شود. با اسکن آن، صفحه دمو روی گوشی باز می‌شود.
+              <p className="mt-3 text-sm leading-8 text-white/80 sm:mt-4 sm:text-base">
+                پیچیدی روی مرورگر گوشی نصب می‌شود. شماره را ثبت کن تا در باشگاه مشتریان بماند،
+                بعد لینک اپ را باز کن و آن را به صفحه اصلی اضافه کن.
               </p>
-
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="mt-6 inline-block sm:mt-8">
-                <button
-                  onClick={openModal}
-                  className="cursor-pointer rounded-full bg-secondary px-6 py-3 text-sm font-bold text-primary shadow-lg transition-colors hover:bg-secondary/90 sm:px-8 sm:py-4 sm:text-base"
-                >
-                  {qr ? "مشاهده کد QR" : "دریافت کد QR و دموی رایگان"}
-                </button>
-              </motion.div>
+              <a
+                href={APP_URL}
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-secondary underline-offset-4 hover:underline"
+              >
+                <Smartphone className="h-4 w-4" />
+                اپ را قبلاً نصب کردی؟ مستقیم باز کن
+              </a>
             </div>
 
-            <div className="order-1 flex justify-center md:order-2">
-              <div className="flex h-56 w-56 items-center justify-center rounded-[28px] bg-white p-4 shadow-xl sm:h-64 sm:w-64">
-                {qr ? (
-                  // Locally generated data URL, not a remote optimizer image.
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={qr.image}
-                    alt="کد QR اختصاصی دموی پیچیدی"
-                    width={220}
-                    height={220}
-                    className="h-full w-full object-contain"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-[#0A4C8B]/25 px-4 text-center">
-                    <QrCode className="h-12 w-12 text-[#0A4C8B]" />
-                    <p className="text-xs leading-6 text-[#0A4C8B]/80">
-                      کد QR واقعی بعد از ثبت شماره همین‌جا ساخته می‌شود
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent
-          dir="rtl"
-          className="w-[calc(100%-1.5rem)] max-w-[440px] gap-0 overflow-hidden rounded-[32px] border-0 bg-[#F7FBFE] p-0 shadow-2xl sm:max-w-[440px] sm:rounded-[32px]"
-        >
-          <div className="max-h-[92vh] overflow-y-auto px-5 py-7 sm:px-6">
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary text-[#063A6B]">
-              <QrCode className="h-6 w-6" />
-            </div>
-            <DialogTitle className="text-center font-nozha text-3xl text-[#1F2965]">
-              {step === "qr" ? "کد QR شما آماده است" : "درخواست دموی رایگان"}
-            </DialogTitle>
-            <DialogDescription className="mx-auto mt-2 max-w-sm text-center text-sm leading-7 text-[#3E5670]">
-              {step === "qr"
-                ? "با دوربین گوشی اسکن کن تا صفحه دموی اختصاصی‌ات باز شود."
-                : "اطلاعاتت در باشگاه مشتریان ثبت می‌شود و کد QR اختصاصی همان لحظه ساخته می‌شود."}
-            </DialogDescription>
-
-            <div className="mt-5">
-              {step === "form" ? (
-                <>
-                  <SignUpForm source="demo" tone="light" submitButtonText="ساخت کد QR" onSuccess={onSignedUp} />
-                  {qrError ? <p className="mt-3 text-center text-sm text-red-600">{qrError}</p> : null}
-                </>
-              ) : qr ? (
-                <div className="flex flex-col items-center gap-4">
-                  <div className="rounded-[24px] bg-white p-3 shadow-sm ring-1 ring-[#0A4C8B]/10">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={qr.image} alt="کد QR دموی اختصاصی پیچیدی" width={220} height={220} />
-                  </div>
-                  <p className="text-center text-sm leading-7 text-[#3E5670]">
-                    این کد مخصوص شماره خودت ساخته شده و به صفحه دمو وصل است.
+            <div className="rounded-[28px] bg-white p-5 shadow-xl sm:p-6">
+              {lead ? (
+                <div className="flex flex-col items-center px-2 py-4 text-center">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                    <Check className="h-7 w-7" />
+                  </span>
+                  <p className="mt-4 text-sm leading-8 text-[#3E5670]">
+                    {lead.already
+                      ? `${lead.firstName} عزیز، این شماره قبلاً در باشگاه مشتریان ثبت شده بود.`
+                      : `${lead.firstName} عزیز، شماره‌ات در باشگاه مشتریان ثبت شد.`}
+                    {" "}
+                    حالا اپ را روی گوشی باز کن.
                   </p>
-                  <a href={qr.url} className="max-w-full break-all text-center text-xs text-[#0A4C8B] underline">
-                    {qr.url}
+                  <a
+                    href={APP_URL}
+                    className="mt-5 inline-flex h-12 items-center justify-center rounded-full bg-secondary px-8 text-base font-bold text-[#063A6B] shadow-md hover:bg-secondary/90"
+                  >
+                    باز کردن اپلیکیشن
                   </a>
+                  <p className="mt-4 max-w-xs text-xs leading-6 text-[#3E5670]">
+                    در مرورگر گوشی منو را باز کن و «افزودن به صفحه اصلی» را بزن تا پیچیدی مثل یک اپ باز شود.
+                  </p>
                   <button
                     type="button"
-                    onClick={() => setStep("form")}
-                    className="cursor-pointer text-sm text-gray-500 underline"
+                    onClick={() => setLead(null)}
+                    className="mt-3 cursor-pointer text-sm text-gray-500 underline"
                   >
                     ثبت شماره دیگر
                   </button>
                 </div>
-              ) : null}
+              ) : (
+                <SignUpForm
+                  source="demo"
+                  tone="light"
+                  submitButtonText="ثبت شماره و دریافت لینک"
+                  onSuccess={setLead}
+                />
+              )}
             </div>
           </div>
-        </DialogContent>
-      </Dialog>
+
+          <ol className="relative mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {STEPS.map((step) => (
+              <li key={step.n} className="rounded-2xl bg-white/10 px-4 py-4 ring-1 ring-white/10">
+                <span className="font-nozha text-2xl text-secondary">{step.n}</span>
+                <p className="mt-1 font-bold text-white">{step.title}</p>
+                <p className="mt-1 text-sm leading-6 text-white/75">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </motion.div>
+      </div>
     </section>
   );
 }
