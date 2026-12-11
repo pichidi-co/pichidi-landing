@@ -27,7 +27,7 @@ const TRAINING_BOTS = [
 ];
 
 export default function robots(): MetadataRoute.Robots {
-  const publicRule = { allow: "/", disallow: ["/api/"] };
+  const publicRule = { allow: "/", disallow: ["/api/", "/demo"] };
   return {
     rules: [
       { userAgent: "*", ...publicRule },

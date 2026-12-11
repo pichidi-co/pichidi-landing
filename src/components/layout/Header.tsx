@@ -62,12 +62,13 @@ export default function Header() {
           href="/"
           onClick={(e) => handleNav(e, "home")}
           aria-label="پیچیدی"
-          className="ml-2 flex items-center overflow-hidden w-12 h-12 md:w-24 md:h-24"
+          className="relative flex h-10 w-10 shrink-0 items-center justify-center md:h-12 md:w-12"
         >
           <Image
             src={Lego}
             alt="لوگوی پیچیدی"
-            className="w-full h-full object-contain transform scale-125"
+            className="h-full w-full object-contain"
+            priority
           />
         </Link>
 

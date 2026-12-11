@@ -9,7 +9,7 @@ const HeroSection: React.FC = () => {
   return (
     <section
       id="home"
-      className="w-full py-8 sm:py-12 md:py-16 lg:py-20 px-4 sm:px-6 pt-28 sm:pt-32 md:pt-36 scroll-mt-28 overflow-hidden"
+      className="relative z-0 w-full scroll-mt-28 overflow-hidden px-4 pb-12 pt-32 sm:px-6 sm:pb-16 sm:pt-36 md:pb-20 md:pt-44"
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-center">
         <div className="md:order-1 space-y-4 sm:space-y-6">

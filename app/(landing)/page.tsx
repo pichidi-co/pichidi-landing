@@ -14,6 +14,7 @@ import { FaqSection } from "@/components/landing/FAQ";
 import { FinalCtaSection } from "@/components/landing/FinalCta";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { fetchPublicPlans } from "@/lib/api/subscription/publicPlans";
+import { fetchPublicStats } from "@/lib/api/publicStats";
 import { homeStructuredData } from "@/lib/seo/jsonld";
 import { ogImage, site } from "@/lib/seo/site";
 import type { Metadata } from "next";
@@ -37,13 +38,13 @@ export const metadata: Metadata = {
 };
 
 const LandingPage = async () => {
-  const plans = await fetchPublicPlans();
+  const [plans, stats] = await Promise.all([fetchPublicPlans(), fetchPublicStats()]);
 
   return (
     <main>
       <JsonLd data={homeStructuredData(plans)} />
       <HeroSection />
-      <StatsStrip />
+      <StatsStrip stats={stats} />
       <FeaturesSection />
       <LocationSection />
       <AiAgentSection />

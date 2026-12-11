@@ -57,3 +57,11 @@ const API_ROOT = CUSTOMER_URL.replace(/\/customer\/?$/, "");
 
 export const paymentFetch = <T>(path: string, options?: RequestInit) =>
   request<T>(API_ROOT, path, options);
+
+/** Public routes such as /club and /public/stats live on the API root. */
+export const publicFetch = <T>(path: string, options?: RequestInit) =>
+  request<T>(API_ROOT, path, options);
+
+export function apiRoot() {
+  return API_ROOT;
+}

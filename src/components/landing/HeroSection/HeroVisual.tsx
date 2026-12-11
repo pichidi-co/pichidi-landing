@@ -7,13 +7,12 @@ import { Bot, MapPin } from "lucide-react";
 /** Character image with a gentle float + two "live" chips that show what the product does. */
 export function HeroVisual() {
   return (
-    <div className="relative w-56 h-56 sm:w-72 sm:h-72 md:w-[380px] md:h-[380px] lg:w-[450px] lg:h-[450px] xl:w-[522px] xl:h-[550px] mt-10">
+    <div className="relative mt-2 h-56 w-56 sm:h-72 sm:w-72 md:mt-0 md:h-[380px] md:w-[380px] lg:h-[420px] lg:w-[420px] xl:h-[460px] xl:w-[460px]">
       <div
         className="absolute inset-0 rounded-full"
         style={{
           background:
             "radial-gradient(50% 50% at 50% 50%, #2B9ADA 29.12%, #65B6E4 40.96%, #A9D6F0 54.52%, #DDEFF9 72.6%, #FFFFFF 90.24%)",
-          transform: "scale(1.3)",
         }}
       />
 

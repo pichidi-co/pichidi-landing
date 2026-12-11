@@ -27,7 +27,7 @@ export function SignUpSection() {
           </div>
 
           <div className="relative">
-            <SignUpForm />
+            <SignUpForm tone="dark" />
           </div>
         </motion.div>
       </div>
