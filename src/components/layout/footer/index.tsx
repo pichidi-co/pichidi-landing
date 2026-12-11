@@ -9,7 +9,7 @@ import { FooterColumn } from "./FooterColumn";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="relative mt-32 overflow-hidden bg-[#062F5F] text-white">
+    <footer className="relative mt-32 flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden bg-[#062F5F] text-white">
       {/* Top decorative wave */}
       <div className="absolute -top-[1px] left-0 w-full overflow-hidden leading-[0]">
         <svg
@@ -33,9 +33,9 @@ export default function Footer() {
         </svg>
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-6 pt-36 pb-8">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 pt-36 pb-8">
         {/* Main footer */}
-        <div className="grid grid-cols-1 gap-14 md:grid-cols-12 lg:gap-16">
+        <div id="contact" className="grid scroll-mt-24 grid-cols-1 gap-14 md:grid-cols-12 lg:gap-16">
           {/* Brand */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
@@ -144,6 +144,7 @@ export default function Footer() {
           </motion.div>
         </div>
 
+        <div className="mt-auto">
         {/* Divider */}
         <div className="my-10 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
@@ -178,6 +179,7 @@ export default function Footer() {
               <ArrowUp size={16} />
             </button>
           </div>
+        </div>
         </div>
       </div>
     </footer>
