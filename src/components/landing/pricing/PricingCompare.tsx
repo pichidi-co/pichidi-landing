@@ -6,7 +6,7 @@ import { Check, X } from "lucide-react";
 import { Reveal } from "@/components/shared/Reveal";
 import { useConsult } from "@/components/providers/LandingProviders";
 import { cn } from "@/lib/utils";
-import type { CompareRow, UiPlan } from "@/lib/api/subscription/transformer";
+import type { UiPlan } from "@/lib/api/subscription/transformer";
 
 const POP = { type: "spring", stiffness: 300, damping: 15 } as const;
 
@@ -23,7 +23,39 @@ export function PricingCompare({ plans, rows }: { plans: UiPlan[]; rows: Compare
         </p>
       </Reveal>
 
-      <Reveal>
+      <div className="space-y-3 md:hidden">
+        {rows.map((row) => (
+          <div key={row.key} className="rounded-[24px] bg-white p-4 shadow-md ring-1 ring-gray-200">
+            <p className="mb-3 text-sm font-bold text-[#1F2965]">{row.label}</p>
+            <ul className="space-y-2">
+              {row.values.map((value, index) => {
+                const plan = plans[index];
+                const popular = plan?.isPopular;
+                return (
+                  <li
+                    key={value.planId}
+                    className={cn(
+                      "flex items-center justify-between gap-3 rounded-2xl px-3 py-2.5",
+                      popular ? "bg-[#0A4C8B] text-white" : "bg-[#F1F7FC] text-[#1F2965]",
+                    )}
+                  >
+                    <span className="text-sm font-medium">{plan?.title}</span>
+                    <Value display={value.display} variant={value.variant} popular={popular} />
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+
+        <div className="grid grid-cols-1 gap-2 pt-1">
+          {plans.map((plan) => (
+            <PlanAction key={plan.id} plan={plan} onFree={() => openConsult("free")} full />
+          ))}
+        </div>
+      </div>
+
+      <Reveal className="hidden md:block">
         <div className="overflow-x-auto rounded-[28px] border border-gray-200 bg-white shadow-lg">
           <table className="w-full min-w-[680px] border-collapse text-right">
             <thead>
@@ -61,7 +93,7 @@ export function PricingCompare({ plans, rows }: { plans: UiPlan[]; rows: Compare
                   key={row.key}
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true, amount: 0.6 }}
+                  viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.4, delay: i * 0.06 }}
                   className="group border-t border-gray-100 text-sm"
                 >
@@ -86,32 +118,75 @@ export function PricingCompare({ plans, rows }: { plans: UiPlan[]; rows: Compare
 
               <tr className="border-t border-gray-100">
                 <td className="sticky right-0 z-10 bg-white p-4 sm:p-5" />
-                {plans.map((p) => {
-                  const cls = cn(
-                    "inline-block cursor-pointer rounded-full px-5 py-2 text-sm font-bold transition-colors",
-                    p.isPopular
-                      ? "bg-secondary text-[#063A6B] hover:bg-secondary/90"
-                      : "border-2 border-[#0A4C8B] text-[#0A4C8B] hover:bg-[#0A4C8B] hover:text-white",
-                  );
-                  return (
-                    <td key={p.id} className={cn("p-4 text-center sm:p-5", p.isPopular && "bg-[#0A4C8B]/5")}>
-                      <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
-                        {p.isFree ? (
-                          <button onClick={() => openConsult("free")} className={cls}>{p.buttonText}</button>
-                        ) : (
-                          <Link href={`/checkout?plan=${p.slug}`} className={cls}>{p.buttonText}</Link>
-                        )}
-                      </motion.div>
-                    </td>
-                  );
-                })}
+                {plans.map((p) => (
+                  <td key={p.id} className={cn("p-4 text-center sm:p-5", p.isPopular && "bg-[#0A4C8B]/5")}>
+                    <PlanAction plan={p} onFree={() => openConsult("free")} />
+                  </td>
+                ))}
               </tr>
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-center text-xs text-gray-400 md:hidden">برای دیدن همه پلن‌ها جدول رو به کنار بکش</p>
       </Reveal>
     </div>
+  );
+}
+
+function PlanAction({
+  plan,
+  onFree,
+  full = false,
+}: {
+  plan: UiPlan;
+  onFree: () => void;
+  full?: boolean;
+}) {
+  const cls = cn(
+    "cursor-pointer rounded-full text-sm font-bold transition-colors",
+    full ? "flex w-full items-center justify-between px-5 py-3" : "inline-block px-5 py-2",
+    plan.isPopular
+      ? "bg-secondary text-[#063A6B] hover:bg-secondary/90"
+      : "border-2 border-[#0A4C8B] text-[#0A4C8B] hover:bg-[#0A4C8B] hover:text-white",
+  );
+  const label = full ? (
+    <>
+      <span>{plan.title}</span>
+      <span>{plan.buttonText}</span>
+    </>
+  ) : (
+    plan.buttonText
+  );
+
+  return (
+    <motion.div whileHover={{ scale: full ? 1 : 1.05 }} whileTap={{ scale: 0.98 }} className={full ? "block" : "inline-block"}>
+      {plan.isFree ? (
+        <button type="button" onClick={onFree} className={cls}>
+          {label}
+        </button>
+      ) : (
+        <Link href={`/checkout?plan=${plan.slug}`} className={cls}>
+          {label}
+        </Link>
+      )}
+    </motion.div>
+  );
+}
+
+function Value({
+  display,
+  variant,
+  popular,
+}: {
+  display: string;
+  variant: "check" | "x" | "text" | "unlimited";
+  popular?: boolean;
+}) {
+  return (
+    <span className={cn("inline-flex items-center gap-1 text-sm font-bold", popular ? "text-secondary" : "text-[#1F2965]")}>
+      {variant === "check" ? <Check className={cn("h-4 w-4", popular ? "text-secondary" : "text-emerald-500")} /> : null}
+      {variant === "x" ? <X className={cn("h-4 w-4", popular ? "text-red-300" : "text-red-400")} /> : null}
+      {variant === "unlimited" ? "نامحدود" : display}
+    </span>
   );
 }
 
