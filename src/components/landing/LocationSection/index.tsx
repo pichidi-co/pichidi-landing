@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, CircleCheck, CircleX, MapPin, ScanFace, Layers } from "lucide-react";
+import { Check, CircleCheck, CircleX, MapPin, Wifi, Layers } from "lucide-react";
 import { Reveal } from "@/components/shared/Reveal";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const POINTS = [
-  { icon: MapPin, title: "لوکیشن و شعاع دلخواه", text: "هر شعبه، سایت یا پروژه رو روی نقشه تعریف کن و محدوده مجاز ثبت حضور رو خودت تعیین کن." },
-  { icon: Layers, title: "چند لوکیشن، یک پنل", text: "نیروها رو به لوکیشن‌های مختلف اختصاص بده و همه‌چیز رو از یک جا ببین." },
-  { icon: ScanFace, title: "GPS یا تشخیص چهره", text: "ورود و خروج با موقعیت مکانی یا تشخیص چهره ثبت می‌شه؛ بدون دستگاه فیزیکی." },
+  { icon: MapPin, title: "لوکیشن و شعاع دلخواه", text: "هر شعبه، سایت یا پروژه رو روی نقشه تعریف کن و شعاع مجاز ثبت حضور رو خودت تعیین کن." },
+  { icon: Wifi, title: "ثبت حضور با وای‌فای", text: "برای دفتر و محیط‌های بسته، ثبت حضور رو به وای‌فای مجموعه گره بزن. نیرو وقتی ثبت می‌شه که واقعاً اونجاست." },
+  { icon: Layers, title: "چند لوکیشن، یک پنل", text: "نیروها رو به شعبه‌ها و پروژه‌های مختلف بده و همه‌چیز رو از یک جا ببین." },
 ];
 
 // employees walking toward the geofence center (200,160)
@@ -113,7 +113,7 @@ function GeofenceMap() {
         <CircleX className="h-5 w-5 text-red-500" />
         <span>
           <b className="block text-[#1F2965]">ثبت ورود انجام نشد</b>
-          <span className="text-gray-500">خارج از محدوده مجاز</span>
+          <span className="text-gray-500">خارج از محدوده یا شبکه مجاز</span>
         </span>
       </motion.div>
     </div>
@@ -125,8 +125,8 @@ export function LocationSection() {
     <section id="location" className="w-full scroll-mt-28 overflow-hidden bg-[#F1F7FC] py-14 sm:py-20 md:py-24">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
-          title="حضور و غیاب لوکیشن‌محور؛ فقط همون‌جا که باید"
-          description="ورود و خروج نیروها فقط داخل محدوده‌ای که تو تعریف کردی ثبت می‌شه. دیگه نه کارت‌زنی الکی، نه ثبت از خونه."
+          title="فقط همون‌جا که باید؛ با لوکیشن یا وای‌فای"
+          description="ورود و خروج فقط داخل محدوده یا شبکه‌ای که خودت تعریف کردی ثبت می‌شه. دیگه نه کارت‌زنی الکی، نه ثبت از خونه."
         />
 
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -150,7 +150,7 @@ export function LocationSection() {
             ))}
             <Reveal delay={0.35}>
               <p className="flex items-center gap-2 text-sm text-[#0A4C8B]">
-                <Check className="h-4 w-4" /> بدون نصب هیچ دستگاه یا سخت‌افزاری
+                <Check className="h-4 w-4" /> بدون خرید و نصب هیچ دستگاه یا سخت‌افزاری
               </p>
             </Reveal>
           </ul>

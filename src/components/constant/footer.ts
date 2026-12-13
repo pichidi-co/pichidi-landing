@@ -5,7 +5,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     title: "نرم‌افزار",
     links: [
       { text: "امکانات حضور و غیاب", href: "/#features" },
-      { text: "ثبت با موقعیت مکانی", href: "/#location" },
+      { text: "ثبت با لوکیشن و وای‌فای", href: "/#location" },
       { text: "دستیار هوش مصنوعی", href: "/#ai" },
       { text: "راه‌اندازی", href: "/#how" },
     ],

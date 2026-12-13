@@ -136,8 +136,8 @@ const cards = [
     file: "public/og/pichidi-landing.png",
     kicker: "حضور و غیاب آنلاین",
     title: "ثبت ورود و خروج با موبایل",
-    subtitle: "موقعیت مکانی یا تشخیص چهره",
-    chips: ["بدون دستگاه", "شیفت", "گزارش"],
+    subtitle: "لوکیشن یا وای‌فای",
+    chips: ["لوکیشن", "وای‌فای", "هوش مصنوعی"],
   },
   {
     file: "public/og/pichidi-pricing.png",

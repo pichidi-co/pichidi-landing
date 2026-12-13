@@ -29,14 +29,14 @@ export function FinalCtaSection() {
                 حضور و غیاب تیمت رو هوشمند کن
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-sm leading-8 text-white/80 sm:text-base">
-                اپ را روی گوشی‌ات باز کن، یا با کارشناس‌ها حرف بزن تا راه‌اندازی مناسب کسب‌وکارت را بسازیم.
+                اپ رو روی گوشی‌ات باز کن یا با کارشناس‌ها حرف بزن تا راه‌اندازی مناسب کسب‌وکارت رو با هم بسازیم.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
                 <button
                   onClick={() => scrollToId("demo")}
                   className="cursor-pointer rounded-full bg-secondary px-7 py-3 font-bold text-[#063A6B] shadow-lg transition-transform hover:scale-105"
                 >
-                  نصب اپلیکیشن
+                  اپ رو امتحان کن
                 </button>
                 <button
                   onClick={() => openConsult("consultation")}

@@ -120,8 +120,8 @@ export function ShowcaseSection() {
     <section id="product" className="w-full scroll-mt-28 overflow-hidden py-14 sm:py-20 md:py-24">
       <div className="container mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
-          title="یک رابط کاربری برای موبایل، لپ‌تاپ و هر دستگاه دیگه"
-          description="نیروها با اپلیکیشن موبایل ثبت می‌کنن و مدیر همه‌چیز رو روی پنل وب می‌بینه؛ هر دو سریع، ساده و واکنش‌گرا."
+          title="نیروها با گوشی ثبت می‌کنن، تو همه‌چیز رو از پنل می‌بینی"
+          description="اپلیکیشن موبایل برای نیروها و پنل وب برای مدیر؛ هر دو ساده، سریع و روی هر صفحه‌ای قابل استفاده."
         />
 
         <motion.div

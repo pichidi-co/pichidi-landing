@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Bell, CalendarClock, Plane, ScanFace, Users, Layers, TrendingUp } from "lucide-react";
+import { Bell, CalendarClock, Plane, Wifi, Users, Layers, TrendingUp } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const SHIFTS = [
@@ -19,7 +19,7 @@ function ShiftCard() {
         </span>
         <h3 className="mt-4 text-xl font-bold">الگوهای شیفت</h3>
         <p className="mt-1 text-sm leading-7 text-white/75">
-          شیفت ثابت، چرخشی، شناور و هر گروه‌بندی کاری متناسب با پیچیدگی کسب‌وکار تو.
+          شیفت ثابت، چرخشی، شناور و هر گروه‌بندی کاری که کسب‌وکارت لازم داره.
         </p>
       </div>
       <div className="mt-6 space-y-3">
@@ -49,10 +49,10 @@ function ShiftCard() {
 const ITEMS = [
   { icon: Users, title: "مدیریت نیرو", text: "افزودن پرسنل، گروه‌بندی و اختصاص به شیفت و لوکیشن." },
   { icon: Plane, title: "مرخصی و مأموریت", text: "ثبت و پیگیری مرخصی و مأموریت، کنار حضور و غیاب." },
-  { icon: Bell, title: "تشخیص تخلف", text: "تأخیر، تعجیل و غیبت خودکار شناسایی می‌شن." },
+  { icon: Bell, title: "شناسایی خودکار تخلف", text: "تأخیر، تعجیل و غیبت بدون هیچ پیگیری دستی پیدا می‌شن." },
   { icon: TrendingUp, title: "گزارش لحظه‌ای", text: "عملکرد، مرخصی، مأموریت و اضافه‌کار در یک نگاه." },
-  { icon: Layers, title: "چند لوکیشن", text: "شعبه‌ها و سایت‌های مختلف در یک پنل." },
-  { icon: ScanFace, title: "تشخیص چهره", text: "ثبت حضور مطمئن‌تر، بدون کارت و دستگاه." },
+  { icon: Layers, title: "چند لوکیشن", text: "شعبه‌ها و سایت‌های مختلف در یک پنل، هر کدوم با محدوده مخصوص خودش." },
+  { icon: Wifi, title: "ثبت حضور با وای‌فای", text: "ورود و خروج روی شبکه وای‌فای مجموعه؛ بدون کارت و دستگاه." },
 ];
 
 export function CapabilitiesSection() {
@@ -61,7 +61,7 @@ export function CapabilitiesSection() {
       <div className="container mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           title="هر چیزی که برای مدیریت نیرو لازم داری"
-          description="از تعریف شیفت تا گزارش‌های مدیریتی، همه‌چیز یک‌جا و هماهنگ."
+          description="از تعریف شیفت تا گزارش‌های مدیریتی، همه‌چیز یک‌جا و هماهنگ. بقیه‌ش رو هوش مصنوعی انجام می‌ده."
         />
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4 md:gap-5">

@@ -5,11 +5,11 @@ import { CalendarClock, MapPin, Smartphone, TrendingUp, Users } from "lucide-rea
 import { SectionHeading } from "@/components/shared/SectionHeading";
 
 const STEPS = [
-  { icon: MapPin, title: "لوکیشن رو تعریف کن", text: "محل کار و محدوده مجاز ثبت حضور رو روی نقشه مشخص کن." },
-  { icon: CalendarClock, title: "شیفت‌ها رو بساز", text: "شیفت ثابت، چرخشی یا شناور. سقف تعداد را پلن اشتراک مشخص می‌کند." },
-  { icon: Users, title: "نیروها رو اضافه کن", text: "پرسنل رو به شیفت و لوکیشن اختصاص بده." },
-  { icon: Smartphone, title: "نیروها ثبت می‌کنن", text: "ورود و خروج با اپلیکیشن موبایل، فقط داخل محدوده." },
-  { icon: TrendingUp, title: "گزارش و تحلیل بگیر", text: "گزارش لحظه‌ای و تحلیل هوشمند، همون موقع." },
+  { icon: MapPin, title: "محل کار رو تعریف کن", text: "لوکیشن و محدوده مجاز رو روی نقشه مشخص کن، یا وای‌فای مجموعه رو معرفی کن." },
+  { icon: CalendarClock, title: "شیفت‌ها رو بساز", text: "شیفت ثابت، چرخشی یا شناور. سقف تعداد رو پلن اشتراک مشخص می‌کنه." },
+  { icon: Users, title: "نیروها رو اضافه کن", text: "پرسنل رو به شیفت و محل کارشون وصل کن." },
+  { icon: Smartphone, title: "نیروها با گوشی ثبت می‌کنن", text: "ورود و خروج با اپلیکیشن، فقط داخل محدوده یا روی شبکه مجاز." },
+  { icon: TrendingUp, title: "گزارش و تحلیل بگیر", text: "گزارش لحظه‌ای و تحلیل هوشمند، همون موقع و بدون کار دستی." },
 ];
 
 export function HowItWorks() {
@@ -18,7 +18,7 @@ export function HowItWorks() {
       <div className="container mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           title="راه‌اندازی در چند دقیقه"
-          description="از تعریف لوکیشن تا اولین گزارش؛ بدون خرید دستگاه و بدون نصب."
+          description="از تعریف محل کار تا اولین گزارش؛ بدون خرید دستگاه و بدون نصب."
         />
 
         <div className="relative">

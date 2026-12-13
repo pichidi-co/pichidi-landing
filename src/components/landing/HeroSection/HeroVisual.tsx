@@ -42,7 +42,7 @@ export function HeroVisual() {
         </span>
         <span>
           <b className="block text-[#1F2965]">ورود ثبت شد</b>
-          <span className="text-gray-500">داخل محدوده شرکت</span>
+          <span className="text-gray-500">وصل به وای‌فای شرکت</span>
         </span>
       </motion.div>
 
@@ -57,7 +57,7 @@ export function HeroVisual() {
         </span>
         <span>
           <b className="block">گزارش تأخیرها آماده است</b>
-          <span className="text-white/70">تحلیل هوشمند</span>
+          <span className="text-white/70">خودکار، بدون زحمت تو</span>
         </span>
       </motion.div>
     </div>

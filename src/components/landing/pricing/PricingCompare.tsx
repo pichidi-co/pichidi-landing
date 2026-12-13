@@ -19,7 +19,7 @@ export function PricingCompare({ plans, rows }: { plans: UiPlan[]; rows: Compare
       <Reveal className="mb-8 text-center sm:mb-10">
         <h3 className="font-nozha text-3xl leading-[1.3] text-[#1F2965] sm:text-4xl">مقایسه دقیق پلن‌ها</h3>
         <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-          همه ویژگی‌ها رو کنار هم ببین و بهترین انتخاب رو داشته باش.
+          همه ویژگی‌ها رو کنار هم ببین و مناسب‌ترین پلن رو انتخاب کن.
         </p>
       </Reveal>
 

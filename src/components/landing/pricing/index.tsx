@@ -25,7 +25,7 @@ export function PricingSection({ initialPlans = null }: { initialPlans?: Pricing
       <div className="container relative mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
           title="تعرفه‌های ماهانه"
-          description="هر پلن یک ماه اعتبار دارد. سقف نیرو، شیفت و لوکیشن روی خود پلن نوشته شده و هر زمان می‌توانی پلن را عوض کنی."
+          description="هر پلن یک ماه اعتبار داره. سقف نیرو، شیفت و لوکیشن روی خود پلن نوشته شده و هر وقت خواستی می‌تونی پلن رو عوض کنی."
         />
 
         {isError ? (

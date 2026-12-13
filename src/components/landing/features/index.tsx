@@ -30,9 +30,9 @@ export function FeaturesSection() {
           className="mt-10 sm:mt-12 md:mt-14 lg:mt-16 text-center"
         >
           <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-5xl mx-auto px-4 leading-relaxed">
-            با «پیچیدی» از هرجا و با هر دستگاهی، حضور کارمندان را ثبت و گزارش‌ها
-            را به‌صورت لحظه‌ای مشاهده کنید. سامانه‌ای هوشمند برای نظم، دقت و
-            صرفه‌جویی در زمان کسب‌وکار شما.
+            با «پیچیدی» حضور و غیاب دیگه یک کار روزمره و وقت‌گیر نیست. نیروها با
+            گوشی ثبت می‌کنن، مدیر گزارش لحظه‌ای می‌بینه و هوش مصنوعی کارهای
+            تکراری رو انجام می‌ده. نظم و دقت بیشتر، زمان کمتر.
           </p>
         </motion.div>
       </div>

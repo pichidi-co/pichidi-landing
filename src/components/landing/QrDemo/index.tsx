@@ -9,9 +9,9 @@ import type { ClubSignupResult } from "@/lib/api/club";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001";
 
 const STEPS = [
-  { n: "۱", title: "شماره را ثبت کن", text: "اسم و موبایل در باشگاه مشتریان می‌ماند." },
-  { n: "۲", title: "اپ را باز کن", text: "لینک وب‌اپ را روی همان گوشی باز کن." },
-  { n: "۳", title: "به صفحه اصلی اضافه کن", text: "از منوی مرورگر، افزودن به صفحه اصلی را بزن." },
+  { n: "۱", title: "شماره‌ات رو ثبت کن", text: "اسم و موبایلت تو باشگاه مشتریان پیچیدی ثبت می‌شه." },
+  { n: "۲", title: "اپ رو باز کن", text: "لینک وب‌اپ رو روی همون گوشی باز کن." },
+  { n: "۳", title: "به صفحه اصلی اضافه کن", text: "از منوی مرورگر «افزودن به صفحه اصلی» رو بزن تا مثل یه اپ باز بشه." },
 ];
 
 export function QrDemoSection() {
@@ -34,11 +34,11 @@ export function QrDemoSection() {
             <div className="text-center lg:text-right">
               <p className="text-sm font-bold text-secondary">وب‌اپ، نصب از خود مرورگر</p>
               <h2 className="mt-3 text-2xl font-bold text-white sm:text-3xl md:text-4xl">
-                اپ پیچیدی را روی گوشی‌ات باز کن
+                پیچیدی رو همین الان روی گوشی‌ات ببین
               </h2>
               <p className="mt-3 text-sm leading-8 text-white/80 sm:mt-4 sm:text-base">
-                پیچیدی روی مرورگر گوشی نصب می‌شود. شماره را ثبت کن تا در باشگاه مشتریان بماند،
-                بعد لینک اپ را باز کن و آن را به صفحه اصلی اضافه کن.
+                شماره‌ات رو ثبت کن، لینک اپ رو باز کن و به صفحه اصلی گوشی اضافه‌ش کن.
+                بدون دانلود از استور، تو چند ثانیه آماده‌ست.
               </p>
               <a
                 href={APP_URL}
